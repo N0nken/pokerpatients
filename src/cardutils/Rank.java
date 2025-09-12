@@ -1,3 +1,5 @@
+package cardutils;
+
 /**
  * Represents rank values for an ordinary playing card. The method getValue()
  * returns an integer, ACE considered as 1 and King as 13.

@@ -1,3 +1,5 @@
+package cardutils;
+
 import java.util.ArrayList;
 public class Pile {
     private ArrayList<Card> theCards;
@@ -14,15 +16,16 @@ public class Pile {
 
     public void add(ArrayList<Card> cards) { theCards.addAll(cards); }
 
-    public Card get(int index) { return theCards.get(index); }
+    public Card get(int index) {
+        index = correctIndexToBounds(index);
+        return theCards.get(index);
+    }
 
     public ArrayList<Card> getCards() { return new ArrayList<Card>(theCards); }
 
     public Card remove(int index) {
-        //if (index < 0 && -1 * theCards.size() <= index) {
-          //  return theCards.remove(theCards.size() + index);
-        //}
-        return theCards.remove((theCards.size() + index) % theCards.size());
+        index = correctIndexToBounds(index);
+        return theCards.remove(index);
     }
 
     public boolean remove(Card card) { return theCards.remove(card); }
@@ -50,10 +53,27 @@ public class Pile {
     @Override
     public String toString() {
         String s = "[";
-        for (Card card : theCards) {
-            s += ", " + card.toString();
+        if (getSize() == 0) {
+            return "[]";
+        }
+        s += theCards.getFirst().toShortString();
+        for (int i = 1; i < getSize(); i++) {
+            s += ", " + theCards.get(i).toShortString();
         }
         s += "]";
         return s;
+    }
+
+    private int correctIndexToBounds(int index) {
+        if (index >= theCards.size()) {
+            throw new IndexOutOfBoundsException();
+        }
+        else if (index < 0) {
+            if (Math.abs(index) > theCards.size()) {
+                throw new IndexOutOfBoundsException();
+            }
+            index += theCards.size();
+        }
+        return index;
     }
 }

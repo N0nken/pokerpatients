@@ -1,8 +1,11 @@
+package cardutils;
+
 import java.util.ArrayList;
 
 public class Deck {
+    public static final int MAX_SIZE = 52;
     private static final ArrayList<Card> protoDeck = new ArrayList<>();
-    private ArrayList<Card> theCards;
+    private final ArrayList<Card> theCards;
 
     static {
         for (Suit s : Suit.values()) {
@@ -23,6 +26,9 @@ public class Deck {
     }
 
     public Card dealCard() {
+        if (theCards.isEmpty()) {
+            throw new IllegalStateException("Deck is empty. Cant deal card.");
+        }
         Card topCard = theCards.getLast();
         theCards.removeLast();
         return topCard;
